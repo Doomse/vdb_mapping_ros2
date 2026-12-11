@@ -79,6 +79,12 @@ public:
       max_z = max_z > upper_z_limit ? upper_z_limit : max_z;
     }
 
+    if (min_z >= max_z)
+    {
+      std::cerr << "Min_z: " << min_z << " greater than max_z: " << max_z << std::endl;
+      return;
+    }
+
     std::vector<int> occ_voxel_projection_grid;
     if (create_occupancy_grid)
     {
